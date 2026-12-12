@@ -1,0 +1,46 @@
+name: Publish site
+
+# Publishes the Auraveda website to GitHub Pages at auraveda.cv.
+# It runs on every push to main, so a change goes live about a minute after it is pushed.
+# To put the current version live again without a change, run it by hand:
+# Actions → Publish site → Run workflow.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the site
+        uses: actions/checkout@v4
+        with:
+          path: site
+
+      - name: Keep only the files the site serves
+        run: rm -rf site/.git site/.github
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
