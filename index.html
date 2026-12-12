@@ -285,7 +285,8 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .foot-links{display:flex;flex-wrap:wrap;gap:4px 28px;font:500 13.5px/1 var(--sans)}.foot-links a{text-decoration:none;padding:12px 0;color:var(--iv2)}.foot-links a:hover{color:var(--iv)}
 .foot-c{margin:0;display:flex;gap:22px;font:500 14px/1 var(--sans)}.foot-c a{text-decoration:none;color:var(--gold2);padding:12px 0}.foot-c a:hover{color:var(--iv)}
 .fab{display:none}
-.foot-fine{margin:0 auto;padding-bottom:44px;font:500 11.5px/1.6 var(--sans);letter-spacing:.06em;color:var(--iv4)}
+.foot-fine{margin:0 auto;padding-bottom:44px;font:500 11.5px/1.6 var(--sans);letter-spacing:.06em;color:var(--iv4);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 32px}.foot-fine p{margin:0}
+.foot-by{white-space:nowrap}.foot-by a{display:inline-block;padding:10px 0;margin:-10px 0 -10px 2px;font-size:14px;letter-spacing:.03em;color:var(--iv3);text-decoration:underline;text-decoration-color:rgba(243,203,134,.4);text-underline-offset:3px;transition:color .3s,text-decoration-color .3s}.foot-by a:hover,.foot-by a:focus-visible{color:var(--gold2);text-decoration-color:var(--gold2)}
 
 /* reveal */
 @keyframes rv{from{opacity:0;transform:translateY(56px)}}
@@ -738,7 +739,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 <nav class="foot-links" aria-label="Footer"><a href="#guruji">Guruji</a><a href="#navagraha">Navagraha</a><a href="#seva">Services</a><a href="#kundli">Your chart</a><a href="#book">Book</a></nav>
 <p class="foot-c"><a href="tel:+917892478056">+91 78924 78056</a><a href="https://wa.me/917892478056" target="_blank" rel="noopener">WhatsApp</a></p>
 </div>
-<p class="wrap foot-fine">© 2026 Auraveda · Dr. V. Shashidhara · <span lang="kn">ತಮಸೋ ಮಾ ಜ್ಯೋತಿರ್ಗಮಯ</span> · Charts use the sidereal zodiac, Lahiri ayanamsa</p>
+<div class="wrap foot-fine"><p>© 2026 Auraveda · Dr. V. Shashidhara · <span lang="kn">ತಮಸೋ ಮಾ ಜ್ಯೋತಿರ್ಗಮಯ</span> · Charts use the sidereal zodiac, Lahiri ayanamsa</p><p class="foot-by">Website by <a href="https://sachinbalakrishna.cv" target="_blank" rel="noopener">Sachin Balakrishna</a></p></div>
 </footer>
 <a class="fab" id="fab" href="https://wa.me/917892478056" target="_blank" rel="noopener" aria-label="Message Dr. Shashidhara on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.2 19z"/></svg>WhatsApp</a>
 <canvas id="gjFx" aria-hidden="true"></canvas>
