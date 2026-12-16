@@ -4,6 +4,10 @@ name: Publish site
 # It runs on every push to main, so a change goes live about a minute after it is pushed.
 # To put the current version live again without a change, run it by hand:
 # Actions → Publish site → Run workflow.
+#
+# Two jobs on purpose: GitHub sometimes needs a few seconds before an uploaded site can be
+# found, and deploying from a second job gives it that time (deploying straight after the
+# upload in the same job failed on some pushes with "No artifacts named github-pages").
 on:
   push:
     branches: [main]
@@ -19,11 +23,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Get the site
         uses: actions/checkout@v4
@@ -41,6 +42,13 @@ jobs:
         with:
           path: site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
